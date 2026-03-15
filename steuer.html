@@ -6,342 +6,88 @@
 <title>Anlage N Rechner</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&display=swap');
-
   :root {
-    --bg: #f7f5f0;
-    --card: #ffffff;
-    --ink: #1a1714;
-    --muted: #8a837a;
-    --accent: #2d6a4f;
-    --accent2: #e76f51;
-    --border: #e8e3dc;
-    --green-light: #d8f3dc;
-    --orange-light: #fde8df;
-    --row-alt: #faf9f7;
+    --bg: #f7f5f0; --card: #ffffff; --ink: #1a1714; --muted: #8a837a;
+    --accent: #2d6a4f; --accent2: #e76f51; --border: #e8e3dc;
+    --green-light: #d8f3dc; --orange-light: #fde8df;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Fraunces', Georgia, serif; background: var(--bg); color: var(--ink); min-height: 100vh; padding: 40px 20px 80px; }
+  .page { max-width: 1000px; margin: 0 auto; }
 
-  body {
-    font-family: 'Fraunces', Georgia, serif;
-    background: var(--bg);
-    color: var(--ink);
-    min-height: 100vh;
-    padding: 40px 20px 80px;
-  }
+  .site-header { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 2px solid var(--ink); }
+  .site-header h1 { font-size: 52px; font-weight: 300; letter-spacing: -1px; line-height: 1.1; }
+  .site-header h1 em { font-style: italic; color: var(--accent); }
+  .site-header p { margin-top: 8px; font-size: 14px; color: var(--muted); font-family: 'DM Mono', monospace; }
 
-  .page {
-    max-width: 1000px;
-    margin: 0 auto;
-  }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; margin-bottom: 16px; }
+  .card-title { font-size: 11px; font-weight: 600; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+  .card-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
-  /* Header */
-  .site-header {
-    margin-bottom: 40px;
-    padding-bottom: 24px;
-    border-bottom: 2px solid var(--ink);
-  }
-
-  .site-header h1 {
-    font-size: 52px;
-    font-weight: 300;
-    letter-spacing: -1px;
-    line-height: 1.1;
-  }
-
-  .site-header h1 em {
-    font-style: italic;
-    color: var(--accent);
-  }
-
-  .site-header p {
-    margin-top: 8px;
-    font-size: 14px;
-    color: var(--muted);
-    font-family: 'DM Mono', monospace;
-    font-weight: 400;
-    letter-spacing: 0.3px;
-  }
-
-  /* Cards */
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 28px;
-    margin-bottom: 16px;
-  }
-
-  .card-title {
-    font-size: 11px;
-    font-weight: 600;
-    font-family: 'DM Mono', monospace;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--muted);
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .card-title::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  /* Form rows */
-  .field-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    gap: 16px;
-  }
-
+  .field-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--border); gap: 16px; }
   .field-row:last-child { border-bottom: none; }
+  .field-label { font-size: 17px; font-weight: 300; color: var(--ink); flex: 1; }
+  .field-sub { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; display: block; margin-top: 2px; }
+  .field-input { display: flex; align-items: center; gap: 6px; }
 
-  .field-label {
-    font-size: 18px;
-    font-weight: 300;
-    color: var(--ink);
-    flex: 1;
-  }
-
-  .field-sub {
-    font-size: 11px;
-    color: var(--muted);
-    font-family: 'DM Mono', monospace;
-    display: block;
-    margin-top: 2px;
-  }
-
-  .field-input {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  input[type="number"] {
-    width: 100px;
-    padding: 9px 13px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'DM Mono', monospace;
-    font-size: 15px;
-    font-weight: 500;
-    text-align: right;
-    outline: none;
-    transition: border-color 0.15s;
-  }
-
+  input[type="number"] { width: 100px; padding: 9px 13px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); color: var(--ink); font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 500; text-align: right; outline: none; transition: border-color 0.15s; }
   input[type="number"]:focus { border-color: var(--accent); }
+  .unit { font-size: 12px; color: var(--muted); font-family: 'DM Mono', monospace; min-width: 30px; }
 
-  .unit {
-    font-size: 11px;
-    color: var(--muted);
-    font-family: 'DM Mono', monospace;
-    min-width: 30px;
-  }
+  .weekdays { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .wd-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .wd-label-small { font-size: 9px; font-family: 'DM Mono', monospace; color: var(--muted); }
+  .wd-btn { width: 42px; height: 42px; border-radius: 8px; border: 2px solid var(--border); background: var(--bg); color: var(--muted); font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; }
+  .wd-btn.office.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .wd-btn.ho.active { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+  .wd-btn.both.active { background: #7b5ea7; border-color: #7b5ea7; color: #fff; }
+  .wd-btn:hover:not(.active) { border-color: var(--ink); color: var(--ink); }
 
-  /* Weekday selector */
-  .weekdays {
-    display: flex;
-    gap: 8px;
-    margin-top: 4px;
-    flex-wrap: wrap;
-  }
+  .mode-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 16px; }
+  .mode-section { }
+  .mode-title { font-size: 13px; font-weight: 400; color: var(--ink); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .mode-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
 
-  .wd-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
-    border: 2px solid var(--border);
-    background: var(--bg);
-    color: var(--muted);
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+  .info-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .pill { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-family: 'DM Mono', monospace; font-weight: 500; }
+  .pill-green { background: var(--green-light); color: var(--accent); }
+  .pill-orange { background: var(--orange-light); color: #c05a3d; }
+  .pill-purple { background: #ede9f6; color: #7b5ea7; }
+  .pill-gray { background: var(--border); color: var(--muted); }
 
-  .wd-btn.office.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-
-  .wd-btn.ho.active {
-    background: var(--accent2);
-    border-color: var(--accent2);
-    color: #fff;
-  }
-
-  .wd-btn:hover:not(.active) {
-    border-color: var(--ink);
-    color: var(--ink);
-  }
-
-  .wd-label {
-    font-size: 11px;
-    font-family: 'DM Mono', monospace;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 10px;
-  }
-
-  .wd-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
-
-  .mode-section { margin-top: 16px; }
-  .mode-title { font-size: 13px; font-weight: 300; color: var(--ink); margin-bottom: 8px; }
-
-  /* Results */
-  .results-card {
-    background: var(--ink);
-    color: #f7f5f0;
-    border-radius: 12px;
-    padding: 28px;
-    margin-bottom: 16px;
-  }
-
+  .results-card { background: var(--ink); color: #f7f5f0; border-radius: 12px; padding: 28px; margin-bottom: 16px; }
   .results-card .card-title { color: #8a9a8f; }
-  .results-card .card-title::after { background: #333; }
-
-  .result-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding: 10px 0;
-    border-bottom: 1px solid #2a2724;
-    gap: 12px;
-  }
-
+  .results-card .card-title::after { background: #2a2724; }
+  .result-row { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 0; border-bottom: 1px solid #2a2724; gap: 12px; }
   .result-row:last-child { border-bottom: none; }
-
-  .result-label {
-    font-size: 17px;
-    font-weight: 300;
-    color: #c8c0b8;
-    flex: 1;
-  }
-
-  .result-value {
-    font-family: 'DM Mono', monospace;
-    font-size: 20px;
-    font-weight: 600;
-    color: #f7f5f0;
-    text-align: right;
-  }
-
+  .result-label { font-size: 15px; font-weight: 300; color: #c8c0b8; flex: 1; }
+  .result-value { font-family: 'DM Mono', monospace; font-size: 18px; font-weight: 600; color: #f7f5f0; text-align: right; }
   .result-value.green { color: #95d5b2; }
   .result-value.orange { color: #f4a261; }
-  .result-value.big {
-    font-size: 28px;
-    color: #ffffff;
-  }
+  .result-value.purple { color: #c4b5f7; }
+  .result-value.big { font-size: 28px; color: #ffffff; }
+  .result-divider { border: none; border-top: 1px solid #2a2724; margin: 4px 0; }
 
-  /* Summary box */
-  .summary-box {
-    background: var(--card);
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    margin-bottom: 16px;
-  }
-
-  .summary-title {
-    font-size: 11px;
-    font-family: 'DM Mono', monospace;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--muted);
-    margin-bottom: 16px;
-  }
-
-  .summary-line {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 0;
-    font-size: 16px;
-    border-bottom: 1px dashed var(--border);
-    gap: 12px;
-  }
-
+  .summary-box { background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+  .summary-title { font-size: 11px; font-family: 'DM Mono', monospace; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 16px; }
+  .summary-section { margin-bottom: 14px; }
+  .summary-section-title { font-size: 10px; font-family: 'DM Mono', monospace; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+  .summary-line { display: flex; justify-content: space-between; padding: 8px 0; font-size: 15px; border-bottom: 1px dashed var(--border); gap: 12px; }
   .summary-line:last-child { border-bottom: none; }
   .summary-key { color: var(--muted); font-family: 'DM Mono', monospace; font-size: 12px; }
   .summary-val { font-weight: 400; color: var(--ink); }
+  .summary-val.highlight { font-weight: 600; color: var(--accent); }
 
-  .copy-btn {
-    width: 100%;
-    padding: 12px;
-    background: var(--ink);
-    color: #f7f5f0;
-    border: none;
-    border-radius: 8px;
-    font-family: 'DM Mono', monospace;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    cursor: pointer;
-    margin-top: 14px;
-    transition: background 0.15s;
-  }
-
+  .copy-btn { width: 100%; padding: 13px; background: var(--ink); color: #f7f5f0; border: none; border-radius: 8px; font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 1px; cursor: pointer; margin-top: 14px; transition: background 0.15s; }
   .copy-btn:hover { background: var(--accent); }
   .copy-btn.copied { background: var(--accent); }
 
-  /* Info pills */
-  .info-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 14px;
-  }
-
-  .pill {
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-family: 'DM Mono', monospace;
-    font-weight: 500;
-  }
-
-  .pill-green { background: var(--green-light); color: var(--accent); }
-  .pill-orange { background: var(--orange-light); color: #c05a3d; }
-  .pill-gray { background: var(--border); color: var(--muted); }
-
-  .divider {
-    height: 1px;
-    background: var(--border);
-    margin: 8px 0;
-  }
-
-  .year-select {
-    padding: 7px 10px;
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'DM Mono', monospace;
-    font-size: 14px;
-    font-weight: 500;
-    outline: none;
-    cursor: pointer;
-  }
-
+  .year-select { padding: 9px 13px; border: 1px solid var(--border); border-radius: 7px; background: var(--bg); color: var(--ink); font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 500; outline: none; cursor: pointer; }
   .year-select:focus { border-color: var(--accent); }
+
+  .section-divider { padding: 12px 0 0; display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .section-divider span { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; font-family: 'DM Mono', monospace; }
+  .section-divider hr { flex: 1; border: none; border-top: 1px solid var(--border); }
 </style>
 </head>
 <body>
@@ -362,26 +108,16 @@
       </div>
       <div class="field-input">
         <select class="year-select" id="year" onchange="calculate()">
-          <option value="2035">2035</option>
-          <option value="2034">2034</option>
-          <option value="2033">2033</option>
-          <option value="2032">2032</option>
-          <option value="2031">2031</option>
-          <option value="2030">2030</option>
-          <option value="2029">2029</option>
-          <option value="2028">2028</option>
-          <option value="2027">2027</option>
-          <option value="2026">2026</option>
-          <option value="2025" selected>2025</option>
-          <option value="2024">2024</option>
-          <option value="2023">2023</option>
-          <option value="2022">2022</option>
-          <option value="2021">2021</option>
-          <option value="2020">2020</option>
-          <option value="2019">2019</option>
-          <option value="2018">2018</option>
-          <option value="2017">2017</option>
-          <option value="2016">2016</option>
+          <option value="2035">2035</option><option value="2034">2034</option>
+          <option value="2033">2033</option><option value="2032">2032</option>
+          <option value="2031">2031</option><option value="2030">2030</option>
+          <option value="2029">2029</option><option value="2028">2028</option>
+          <option value="2027">2027</option><option value="2026">2026</option>
+          <option value="2025" selected>2025</option><option value="2024">2024</option>
+          <option value="2023">2023</option><option value="2022">2022</option>
+          <option value="2021">2021</option><option value="2020">2020</option>
+          <option value="2019">2019</option><option value="2018">2018</option>
+          <option value="2017">2017</option><option value="2016">2016</option>
           <option value="2015">2015</option>
         </select>
       </div>
@@ -389,12 +125,12 @@
     <div class="info-row" id="holidayPills"></div>
   </div>
 
-  <!-- Arbeitstage -->
+  <!-- Abzüge (Zeile 28) -->
   <div class="card">
-    <div class="card-title">Abzuege</div>
+    <div class="card-title">Zeile 28 &mdash; Abzugstage</div>
     <div class="field-row">
       <div class="field-label">Urlaubstage
-        <span class="field-sub">Genommene Urlaubstage im Steuerjahr</span>
+        <span class="field-sub">Genommene Urlaubstage im Steuerjahr (Mo–Fr)</span>
       </div>
       <div class="field-input">
         <input type="number" id="vacation" value="30" min="0" max="365" oninput="calculate()">
@@ -410,99 +146,191 @@
         <span class="unit">Tage</span>
       </div>
     </div>
+    <div class="field-row">
+      <div class="field-label">Dienstreisetage
+        <span class="field-sub">Tage mit Dienstreise (kein normales Pendeln)</span>
+      </div>
+      <div class="field-input">
+        <input type="number" id="travel" value="0" min="0" max="365" oninput="calculate()">
+        <span class="unit">Tage</span>
+      </div>
+    </div>
+    <div class="info-row">
+      <span class="pill pill-gray">Summe Zeile 28: <span id="pill-z28">—</span></span>
+    </div>
   </div>
 
   <!-- Wochenmuster -->
   <div class="card">
-    <div class="card-title">Arbeitsmuster</div>
+    <div class="card-title">Arbeitsmuster pro Wochentag</div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:16px;font-family:'DM Mono',monospace">Wähle pro Tag: Büro (grün) / Homeoffice (orange) / Büro+HO abends (lila) / kein Arbeitstag</p>
 
-    <div class="mode-section">
-      <div class="mode-title">Bürotage <span style="color:var(--muted);font-size:12px;font-family:'DM Mono',monospace">(grün)</span></div>
-      <div class="weekdays" id="officeDays">
-        <button class="wd-btn office active" data-day="1" onclick="toggleDay('office',1)">Mo</button>
-        <button class="wd-btn office active" data-day="2" onclick="toggleDay('office',2)">Di</button>
-        <button class="wd-btn office active" data-day="3" onclick="toggleDay('office',3)">Mi</button>
-        <button class="wd-btn office" data-day="4" onclick="toggleDay('office',4)">Do</button>
-        <button class="wd-btn office" data-day="5" onclick="toggleDay('office',5)">Fr</button>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <div class="wd-wrap">
+        <div class="wd-label-small">Mo</div>
+        <button class="wd-btn office active" id="wd-1" onclick="cycleDay(1)">Büro</button>
+      </div>
+      <div class="wd-wrap">
+        <div class="wd-label-small">Di</div>
+        <button class="wd-btn office active" id="wd-2" onclick="cycleDay(2)">Büro</button>
+      </div>
+      <div class="wd-wrap">
+        <div class="wd-label-small">Mi</div>
+        <button class="wd-btn office active" id="wd-3" onclick="cycleDay(3)">Büro</button>
+      </div>
+      <div class="wd-wrap">
+        <div class="wd-label-small">Do</div>
+        <button class="wd-btn ho active" id="wd-4" onclick="cycleDay(4)">HO</button>
+      </div>
+      <div class="wd-wrap">
+        <div class="wd-label-small">Fr</div>
+        <button class="wd-btn ho active" id="wd-5" onclick="cycleDay(5)">HO</button>
       </div>
     </div>
 
-    <div class="mode-section" style="margin-top:18px">
-      <div class="mode-title">Homeoffice-Tage <span style="color:var(--muted);font-size:12px;font-family:'DM Mono',monospace">(orange)</span></div>
-      <div class="weekdays" id="hoDays">
-        <button class="wd-btn ho" data-day="1" onclick="toggleDay('ho',1)">Mo</button>
-        <button class="wd-btn ho" data-day="2" onclick="toggleDay('ho',2)">Di</button>
-        <button class="wd-btn ho" data-day="3" onclick="toggleDay('ho',3)">Mi</button>
-        <button class="wd-btn ho active" data-day="4" onclick="toggleDay('ho',4)">Do</button>
-        <button class="wd-btn ho active" data-day="5" onclick="toggleDay('ho',5)">Fr</button>
-      </div>
+    <div class="info-row" style="margin-top:16px">
+      <span class="pill pill-green">Büro: <span id="pill-office">0</span> Tage/Woche</span>
+      <span class="pill pill-orange">HO: <span id="pill-ho">0</span> Tage/Woche</span>
+      <span class="pill pill-purple">Büro+HO: <span id="pill-both">0</span> Tage/Woche (Zeile 59)</span>
     </div>
-
-    <div class="info-row" style="margin-top:14px">
-      <span class="pill pill-green" id="officeRatio">— Bürotage/Woche</span>
-      <span class="pill pill-orange" id="hoRatio">— HO-Tage/Woche</span>
-    </div>
+    <p style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:10px">Klicken zum Wechseln: Büro → HO → Büro+HO → kein Tag → Büro...</p>
   </div>
 
   <!-- Pendelweg -->
   <div class="card">
-    <div class="card-title">Pendelweg</div>
+    <div class="card-title">Zeile 30/31 &mdash; Pendelweg</div>
     <div class="field-row">
       <div class="field-label">Entfernung (einfach)
         <span class="field-sub">Kürzeste Straßenverbindung Wohnung → Arbeit</span>
       </div>
       <div class="field-input">
-        <input type="number" id="km" value="15" min="0" max="200" oninput="calculate()">
+        <input type="number" id="km" value="20" min="0" max="200" oninput="calculate()">
         <span class="unit">km</span>
       </div>
     </div>
     <div class="field-row">
-      <div class="field-label">Satz je km
-        <span class="field-sub">0,30 € bis 20 km / 0,38 € ab 21 km</span>
+      <div class="field-label">Pauschalsatz
+        <span class="field-sub">0,30 € × erste 20 km + 0,38 € × ab 21 km</span>
       </div>
       <div class="field-input">
-        <span style="font-family:'DM Mono',monospace;font-size:13px;color:var(--muted)" id="kmRateInfo">0,30 € + 0,38 €</span>
+        <span style="font-family:'DM Mono',monospace;font-size:13px;color:var(--muted)" id="kmRateInfo">—</span>
       </div>
     </div>
   </div>
 
-  <!-- Ergebnis -->
-  <div class="results-card">
-    <div class="card-title">Ergebnis</div>
+  <!-- Weitere Werbungskosten -->
+  <div class="card">
+    <div class="card-title">Weitere Werbungskosten</div>
+    <div class="field-row">
+      <div class="field-label">Internet (Jahresbetrag)
+        <span class="field-sub">20% werden automatisch als beruflicher Anteil berechnet (max. 240 €/Jahr)</span>
+      </div>
+      <div class="field-input">
+        <input type="number" id="internet" value="515.88" min="0" step="0.01" oninput="calculate()">
+        <span class="unit">€/Jahr</span>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-label">Arbeitsmittel
+        <span class="field-sub">Headset, Monitor, Tastatur, Maus, Büromaterial etc.</span>
+      </div>
+      <div class="field-input">
+        <input type="number" id="equipment" value="100" min="0" step="0.01" oninput="calculate()">
+        <span class="unit">€</span>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-label">Fortbildung
+        <span class="field-sub">Kurse, Fachbücher, Konferenzen etc.</span>
+      </div>
+      <div class="field-input">
+        <input type="number" id="education" value="0" min="0" step="0.01" oninput="calculate()">
+        <span class="unit">€</span>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-label">Kontoführungsgebühr
+        <span class="field-sub">Pauschale ohne Nachweis</span>
+      </div>
+      <div class="field-input">
+        <input type="number" id="account" value="16" min="0" step="0.01" oninput="calculate()">
+        <span class="unit">€</span>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field-label">Sonstiges
+        <span class="field-sub">Bewerbungskosten, Fachliteratur etc.</span>
+      </div>
+      <div class="field-input">
+        <input type="number" id="misc" value="0" min="0" step="0.01" oninput="calculate()">
+        <span class="unit">€</span>
+      </div>
+    </div>
+    <div class="info-row">
+      <span class="pill pill-green">Internet-Anteil: <span id="pill-internet">—</span></span>
+      <span class="pill pill-gray">Summe weitere WK: <span id="pill-otherwk">—</span></span>
+    </div>
+  </div>
 
+  <!-- Ergebnis -->
+  <div class="section-divider"><span>Ergebnis</span><hr></div>
+
+  <div class="results-card">
+    <div class="card-title">Berechnung</div>
     <div class="result-row">
-      <span class="result-label">Arbeitstage gesamt (Mo–Fr)</span>
+      <span class="result-label">Arbeitstage gesamt (Mo–Fr im Jahr)</span>
       <span class="result-value" id="r-workdays">—</span>
     </div>
     <div class="result-row">
-      <span class="result-label">davon: Feiertage</span>
+      <span class="result-label">davon: Feiertage auf Werktage</span>
       <span class="result-value" id="r-holidays">—</span>
     </div>
     <div class="result-row">
-      <span class="result-label">davon: Urlaub + Krank</span>
+      <span class="result-label">Abzugstage (Urlaub + Krank + Dienstreise) → Zeile 28</span>
       <span class="result-value" id="r-absent">—</span>
     </div>
     <div class="result-row">
-      <span class="result-label">Verbleibende Arbeitstage</span>
+      <span class="result-label">Verbleibende Arbeitstage netto</span>
       <span class="result-value" id="r-net">—</span>
     </div>
-    <div class="divider" style="background:#2a2724;margin:4px 0"></div>
+    <hr class="result-divider">
     <div class="result-row">
-      <span class="result-label">Bürotage (Pendeln)</span>
+      <span class="result-label">Bürotage → Zeile 29 (aufgesucht an Tagen)</span>
       <span class="result-value green" id="r-officeDays">—</span>
     </div>
     <div class="result-row">
-      <span class="result-label">Homeoffice-Tage</span>
+      <span class="result-label">Büro+HO Tage → Zeile 59</span>
+      <span class="result-value purple" id="r-bothDays">—</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Reine HO-Tage → Zeile 58</span>
       <span class="result-value orange" id="r-hoDays">—</span>
     </div>
-    <div class="divider" style="background:#2a2724;margin:4px 0"></div>
+    <hr class="result-divider">
     <div class="result-row">
-      <span class="result-label">Entfernungspauschale</span>
+      <span class="result-label">Entfernungspauschale (Zeile 29 + 59)</span>
       <span class="result-value green" id="r-commute">—</span>
     </div>
     <div class="result-row">
-      <span class="result-label">Homeoffice-Pauschale</span>
+      <span class="result-label">Homeoffice-Pauschale (Zeile 58 + 59, max. 210 Tage)</span>
       <span class="result-value orange" id="r-ho">—</span>
+    </div>
+    <hr class="result-divider">
+    <div class="result-row">
+      <span class="result-label">Internet (20% von Jahresbetrag)</span>
+      <span class="result-value" id="r-internet">—</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Arbeitsmittel</span>
+      <span class="result-value" id="r-equipment">—</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Fortbildung</span>
+      <span class="result-value" id="r-education">—</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Kontoführung + Sonstiges</span>
+      <span class="result-value" id="r-misc">—</span>
     </div>
     <div class="result-row">
       <span class="result-label" style="font-weight:600;color:#fff">Gesamte Werbungskosten</span>
@@ -513,40 +341,82 @@
   <!-- Zusammenfassung -->
   <div class="summary-box">
     <div class="summary-title">Zusammenfassung für Anlage N</div>
-    <div class="summary-line">
-      <span class="summary-key">Zeile 31 — Arbeitstage Büro</span>
-      <span class="summary-val" id="s-officeDays">—</span>
+
+    <div class="summary-section">
+      <div class="summary-section-title">Entfernungspauschale (Zeile 28–31)</div>
+      <div class="summary-line">
+        <span class="summary-key">Zeile 28 — Arbeitstage je Woche</span>
+        <span class="summary-val" id="s-wdperweek">—</span>
+      </div>
+      <div class="summary-line">
+        <span class="summary-key">Zeile 28 — Urlaubs-, Krankheits-, Heimarbeits- und Dienstreisetage</span>
+        <span class="summary-val highlight" id="s-z28">—</span>
+      </div>
+      <div class="summary-line">
+        <span class="summary-key">Zeile 29 — aufgesucht an Tagen</span>
+        <span class="summary-val highlight" id="s-officeDays">—</span>
+      </div>
+      <div class="summary-line">
+        <span class="summary-key">Zeile 30/31 — einfache Entfernung</span>
+        <span class="summary-val" id="s-km">—</span>
+      </div>
+      <div class="summary-line">
+        <span class="summary-key">Entfernungspauschale gesamt</span>
+        <span class="summary-val highlight" id="s-commute">—</span>
+      </div>
     </div>
-    <div class="summary-line">
-      <span class="summary-key">Zeile 31 — Entfernung (km)</span>
-      <span class="summary-val" id="s-km">—</span>
+
+    <div class="summary-section">
+      <div class="summary-section-title">Tagespauschale Homeoffice (Zeile 58 + 59)</div>
+      <div class="summary-line">
+        <span class="summary-key">Zeile 58 — reine HO-Tage (kein Büro)</span>
+        <span class="summary-val highlight" id="s-z58">—</span>
+      </div>
+      <div class="summary-line">
+        <span class="summary-key">Zeile 59 — Büro UND HO am selben Tag</span>
+        <span class="summary-val highlight" id="s-z59">—</span>
+      </div>
+      <div class="summary-line">
+        <span class="summary-key">HO-Pauschale gesamt (6 € × Tage, max. 1.260 €)</span>
+        <span class="summary-val highlight" id="s-ho">—</span>
+      </div>
     </div>
-    <div class="summary-line">
-      <span class="summary-key">Zeile 31 — Entfernungspauschale</span>
-      <span class="summary-val" id="s-commute">—</span>
+
+    <div class="summary-section">
+      <div class="summary-section-title">Weitere Werbungskosten (Zeile 54–64)</div>
+      <div class="summary-line">
+        <span class="summary-key">Internet 20% (Zeile 62)</span>
+        <span class="summary-val highlight" id="s-internet">—</span>
+      </div>
+      <div class="summary-line">
+        <span class="summary-key">Arbeitsmittel (Zeile 54–56)</span>
+        <span class="summary-val highlight" id="s-equipment">—</span>
+      </div>
+      <div class="summary-line">
+        <span class="summary-key">Fortbildung (Zeile 60)</span>
+        <span class="summary-val highlight" id="s-education">—</span>
+      </div>
+      <div class="summary-line">
+        <span class="summary-key">Kontoführung + Sonstiges (Zeile 62)</span>
+        <span class="summary-val highlight" id="s-misc">—</span>
+      </div>
     </div>
-    <div class="summary-line">
-      <span class="summary-key">Zeile 45 — Homeoffice-Tage</span>
-      <span class="summary-val" id="s-hoDays">—</span>
-    </div>
-    <div class="summary-line">
-      <span class="summary-key">Zeile 45 — Homeoffice-Pauschale</span>
-      <span class="summary-val" id="s-ho">—</span>
-    </div>
+
     <button class="copy-btn" id="copyBtn" onclick="copyToClipboard()">KOPIEREN</button>
   </div>
 
 </div>
 
 <script>
-var MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-var DAYS_SHORT = ['So','Mo','Di','Mi','Do','Fr','Sa'];
-
-var officeDaysSet = new Set([1,2,3]);
-var hoDaysSet = new Set([4,5]);
+var MONTHS = ['Januar','Februar','Maerz','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+// dayMode: 0=kein Tag, 1=Büro, 2=HO, 3=Büro+HO
+var dayModes = {1:1, 2:1, 3:1, 4:2, 5:2};
+var DAY_LABELS = {0:'–', 1:'Büro', 2:'HO', 3:'B+HO'};
+var DAY_CLASSES = {0:'', 1:'office active', 2:'ho active', 3:'both active'};
 
 function pad(n) { return n < 10 ? '0'+n : ''+n; }
 function dateStr(y,m,d) { return y+'-'+pad(m+1)+'-'+pad(d); }
+function fmt(n) { return n.toLocaleString('de-DE', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' €'; }
 
 function getEaster(y) {
   var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31)-1,da=((h+l-7*m+114)%31)+1;
@@ -556,49 +426,34 @@ function getEaster(y) {
 function getHolidays(y) {
   var map = {};
   var fixed = [{m:0,d:1,n:'Neujahr'},{m:4,d:1,n:'Tag der Arbeit'},{m:9,d:3,n:'Tag der Dt. Einheit'},{m:11,d:25,n:'1. Weihnachtstag'},{m:11,d:26,n:'2. Weihnachtstag'}];
-  var easter_off = [{o:-2,n:'Karfreitag'},{o:1,n:'Ostermontag'},{o:39,n:'Christi Himmelfahrt'},{o:50,n:'Pfingstmontag'}];
+  var eoff = [{o:-2,n:'Karfreitag'},{o:1,n:'Ostermontag'},{o:39,n:'Christi Himmelfahrt'},{o:50,n:'Pfingstmontag'}];
   fixed.forEach(function(h){ map[dateStr(y,h.m,h.d)] = h.n; });
   var easter = getEaster(y);
-  easter_off.forEach(function(h){
-    var d = new Date(easter.getTime()); d.setDate(d.getDate()+h.o);
-    map[dateStr(d.getFullYear(),d.getMonth(),d.getDate())] = h.n;
-  });
+  eoff.forEach(function(h){ var d=new Date(easter.getTime()); d.setDate(d.getDate()+h.o); map[dateStr(d.getFullYear(),d.getMonth(),d.getDate())]=h.n; });
   return map;
 }
 
-function toggleDay(type, day) {
-  var set = type === 'office' ? officeDaysSet : hoDaysSet;
-  var otherSet = type === 'office' ? hoDaysSet : officeDaysSet;
-  if (set.has(day)) {
-    set.delete(day);
-  } else {
-    set.add(day);
-    otherSet.delete(day); // ein Tag kann nicht beides sein
-  }
-  // Update button states
-  document.querySelectorAll('#officeDays .wd-btn').forEach(function(btn){
-    btn.classList.toggle('active', officeDaysSet.has(parseInt(btn.dataset.day)));
-  });
-  document.querySelectorAll('#hoDays .wd-btn').forEach(function(btn){
-    btn.classList.toggle('active', hoDaysSet.has(parseInt(btn.dataset.day)));
-  });
+function cycleDay(day) {
+  var cur = dayModes[day] || 0;
+  var next = (cur + 1) % 4;
+  dayModes[day] = next;
+  var btn = document.getElementById('wd-'+day);
+  btn.className = 'wd-btn ' + DAY_CLASSES[next];
+  btn.textContent = DAY_LABELS[next];
   calculate();
 }
-
-function fmt(n) { return n.toLocaleString('de-DE', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' €'; }
 
 function calculate() {
   var year = parseInt(document.getElementById('year').value);
   var vacDays = parseInt(document.getElementById('vacation').value) || 0;
   var sickDays = parseInt(document.getElementById('sick').value) || 0;
+  var travelDays = parseInt(document.getElementById('travel').value) || 0;
   var km = parseInt(document.getElementById('km').value) || 0;
 
   var holidays = getHolidays(year);
-  var holidayList = Object.entries(holidays);
 
-  // Count workdays (Mo-Fr) in year, minus holidays on workdays
-  var totalWorkdays = 0;
-  var holidaysOnWorkdays = 0;
+  // Count workdays and holidays on workdays
+  var totalWorkdays = 0, holidaysOnWorkdays = 0;
   for (var m = 0; m < 12; m++) {
     var dim = new Date(year, m+1, 0).getDate();
     for (var d = 1; d <= dim; d++) {
@@ -611,55 +466,67 @@ function calculate() {
     }
   }
 
-  // Net workdays
-  var absent = vacDays + sickDays;
+  var absent = vacDays + sickDays + travelDays;
   var netDays = Math.max(0, totalWorkdays - holidaysOnWorkdays - absent);
+  // Zeile 28 = Urlaub + Krank + Dienstreise + reine HO-Tage (NICHT Büro+HO Tage!)
+  // wird nach der Aufteilung berechnet
 
-  // Split by pattern
-  var officePerWeek = officeDaysSet.size;
-  var hoPerWeek = hoDaysSet.size;
-  var totalPatternDays = officePerWeek + hoPerWeek;
+  // Count days per mode per week
+  var officePerWeek = 0, hoPerWeek = 0, bothPerWeek = 0, workingDaysPerWeek = 0;
+  for (var day = 1; day <= 5; day++) {
+    var mode = dayModes[day] || 0;
+    if (mode === 1) { officePerWeek++; workingDaysPerWeek++; }
+    else if (mode === 2) { hoPerWeek++; workingDaysPerWeek++; }
+    else if (mode === 3) { bothPerWeek++; workingDaysPerWeek++; }
+  }
+  var totalPatternDays = workingDaysPerWeek;
 
-  var officeDays, hoDays;
-  if (totalPatternDays === 0) {
-    officeDays = 0;
-    hoDays = 0;
-  } else {
+  var officeDays = 0, hoDays = 0, bothDays = 0;
+  if (totalPatternDays > 0) {
     officeDays = Math.round(netDays * officePerWeek / totalPatternDays);
-    hoDays = netDays - officeDays;
+    bothDays   = Math.round(netDays * bothPerWeek  / totalPatternDays);
+    hoDays     = netDays - officeDays - bothDays;
   }
 
-  // Entfernungspauschale: 0,30€ für erste 20km, 0,38€ ab 21km
-  var commutePer;
-  if (km <= 20) {
-    commutePer = km * 0.30;
-  } else {
-    commutePer = 20 * 0.30 + (km - 20) * 0.38;
-  }
-  var commuteTotal = officeDays * commutePer;
+  // Pendeltage = Büro + Büro+HO (beide Tage wurde ins Büro gefahren)
+  var pendlertage = officeDays + bothDays;
 
-  // Homeoffice-Pauschale: 6€/Tag, max 210 Tage
-  var hoEff = Math.min(hoDays, 210);
-  var hoTotal = hoEff * 6;
+  // Entfernungspauschale
+  var commutePer = km <= 20 ? km * 0.30 : 20 * 0.30 + (km - 20) * 0.38;
+  var commuteTotal = pendlertage * commutePer;
+
+  // HO-Pauschale: Zeile 58 (reine HO) + Zeile 59 (Büro+HO), max 210 Tage
+  var hoTageGesamt = Math.min(hoDays + bothDays, 210);
+  var hoTotal = hoTageGesamt * 6;
 
   var total = commuteTotal + hoTotal;
 
-  // km rate info
-  var rateInfo = km <= 20 ? '0,30 € × ' + km + ' km' : '0,30 € × 20 km + 0,38 € × ' + (km-20) + ' km';
-  document.getElementById('kmRateInfo').textContent = rateInfo;
+  // Weitere Werbungskosten
+  var internetYear = parseFloat(document.getElementById('internet').value) || 0;
+  var internetDeduct = Math.min(internetYear * 0.20, 240);
+  var equipment = parseFloat(document.getElementById('equipment').value) || 0;
+  var education = parseFloat(document.getElementById('education').value) || 0;
+  var account = parseFloat(document.getElementById('account').value) || 0;
+  var miscVal = parseFloat(document.getElementById('misc').value) || 0;
+  var otherWK = internetDeduct + equipment + education + account + miscVal;
+  total = total + otherWK;
+
+  // km info
+  document.getElementById('kmRateInfo').textContent = km <= 20
+    ? '0,30 € × ' + km + ' km = ' + fmt(commutePer) + '/Tag'
+    : '20 km × 0,30 € + ' + (km-20) + ' km × 0,38 € = ' + fmt(commutePer) + '/Tag';
 
   // Holiday pills
-  var pillsHtml = holidayList.filter(function(h){
-    var dow = new Date(h[0]).getDay();
-    return dow >= 1 && dow <= 5;
-  }).map(function(h){
+  var hols = Object.entries(holidays).filter(function(h){ var d=new Date(h[0]).getDay(); return d>=1&&d<=5; });
+  document.getElementById('holidayPills').innerHTML = hols.map(function(h){
     return '<span class="pill pill-gray">'+h[1]+'</span>';
   }).join('');
-  document.getElementById('holidayPills').innerHTML = pillsHtml;
 
-  // Ratios
-  document.getElementById('officeRatio').textContent = officePerWeek + ' Bürotage/Woche';
-  document.getElementById('hoRatio').textContent = hoPerWeek + ' HO-Tage/Woche';
+  // Woche pills
+  document.getElementById('pill-office').textContent = officePerWeek;
+  document.getElementById('pill-ho').textContent = hoPerWeek;
+  document.getElementById('pill-both').textContent = bothPerWeek;
+  document.getElementById('pill-z28').textContent = (absent + hoDays) + ' Tage';
 
   // Results
   document.getElementById('r-workdays').textContent = totalWorkdays + ' Tage';
@@ -667,31 +534,60 @@ function calculate() {
   document.getElementById('r-absent').textContent = '− ' + absent + ' Tage';
   document.getElementById('r-net').textContent = netDays + ' Tage';
   document.getElementById('r-officeDays').textContent = officeDays + ' Tage';
-  document.getElementById('r-hoDays').textContent = hoDays + ' Tage' + (hoDays > 210 ? ' (max. 210)' : '');
+  document.getElementById('r-bothDays').textContent = bothDays + ' Tage';
+  document.getElementById('r-hoDays').textContent = hoDays + ' Tage';
   document.getElementById('r-commute').textContent = fmt(commuteTotal);
-  document.getElementById('r-ho').textContent = fmt(hoTotal);
+  document.getElementById('r-ho').textContent = fmt(hoTotal) + (hoDays+bothDays > 210 ? ' (gedeckelt)' : '');
   document.getElementById('r-total').textContent = fmt(total);
 
+  // Weitere WK display
+  document.getElementById('pill-internet').textContent = fmt(internetDeduct);
+  document.getElementById('pill-otherwk').textContent = fmt(otherWK);
+  document.getElementById('r-internet').textContent = fmt(internetDeduct);
+  document.getElementById('r-equipment').textContent = fmt(equipment);
+  document.getElementById('r-education').textContent = fmt(education);
+  document.getElementById('r-misc').textContent = fmt(account + miscVal);
+
   // Summary
-  document.getElementById('s-officeDays').textContent = officeDays + ' Tage';
+  document.getElementById('s-wdperweek').textContent = workingDaysPerWeek + ' Tage';
+  var z28 = absent + hoDays; // Urlaub+Krank+Dienstreise + reine HO-Tage
+  document.getElementById('s-z28').textContent = z28 + ' Tage (' + absent + ' Abzüge + ' + hoDays + ' HO-Tage)';
+  document.getElementById('s-officeDays').textContent = pendlertage + ' Tage';
   document.getElementById('s-km').textContent = km + ' km (einfach)';
   document.getElementById('s-commute').textContent = fmt(commuteTotal);
-  document.getElementById('s-hoDays').textContent = hoEff + ' Tage';
+  document.getElementById('s-z58').textContent = hoDays + ' Tage';
+  document.getElementById('s-z59').textContent = bothDays + ' Tage';
   document.getElementById('s-ho').textContent = fmt(hoTotal);
+  document.getElementById('s-internet').textContent = fmt(internetDeduct) + ' (20% von ' + fmt(internetYear) + ')';
+  document.getElementById('s-equipment').textContent = fmt(equipment);
+  document.getElementById('s-education').textContent = fmt(education);
+  document.getElementById('s-misc').textContent = fmt(account + miscVal);
 }
 
 function copyToClipboard() {
   var year = document.getElementById('year').value;
   var lines = [
     'Anlage N ' + year + ' — Werbungskosten',
-    '─────────────────────────────────',
-    'Zeile 31  Arbeitstage Büro:       ' + document.getElementById('s-officeDays').textContent,
-    'Zeile 31  Entfernung (km):        ' + document.getElementById('s-km').textContent,
-    'Zeile 31  Entfernungspauschale:   ' + document.getElementById('s-commute').textContent,
-    'Zeile 45  Homeoffice-Tage:        ' + document.getElementById('s-hoDays').textContent,
-    'Zeile 45  Homeoffice-Pauschale:   ' + document.getElementById('s-ho').textContent,
-    '─────────────────────────────────',
-    'Gesamt:                           ' + document.getElementById('r-total').textContent,
+    '═══════════════════════════════════════',
+    'ENTFERNUNGSPAUSCHALE',
+    'Zeile 28  Arbeitstage je Woche:                    ' + document.getElementById('s-wdperweek').textContent,
+    'Zeile 28  Urlaubs-/Krank-/HO-/Dienstreisetage:       ' + document.getElementById('s-z28').textContent,
+    'Zeile 29  aufgesucht an Tagen:                     ' + document.getElementById('s-officeDays').textContent,
+    'Zeile 30  einfache Entfernung:                     ' + document.getElementById('s-km').textContent,
+    '─────────────────────────────────────────',
+    'HOMEOFFICE-PAUSCHALE',
+    'Zeile 58  reine HO-Tage:                           ' + document.getElementById('s-z58').textContent,
+    'Zeile 59  Büro+HO Tage:                            ' + document.getElementById('s-z59').textContent,
+    '─────────────────────────────────────────',
+    'Entfernungspauschale:                              ' + document.getElementById('s-commute').textContent,
+    'Homeoffice-Pauschale:                              ' + document.getElementById('s-ho').textContent,
+    'GESAMT:                                            ' + document.getElementById('r-total').textContent,
+    '─────────────────────────────────────────',
+    'WEITERE WERBUNGSKOSTEN',
+    'Internet (20%):                                    ' + document.getElementById('s-internet').textContent,
+    'Arbeitsmittel:                                     ' + document.getElementById('s-equipment').textContent,
+    'Fortbildung:                                       ' + document.getElementById('s-education').textContent,
+    'Kontoführung+Sonstiges:                            ' + document.getElementById('s-misc').textContent,
   ];
   navigator.clipboard.writeText(lines.join('\n')).then(function() {
     var btn = document.getElementById('copyBtn');
