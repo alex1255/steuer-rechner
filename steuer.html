@@ -40,7 +40,7 @@
   .wd-btn { width: 42px; height: 42px; border-radius: 8px; border: 2px solid var(--border); background: var(--bg); color: var(--muted); font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 600; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; }
   .wd-btn.office.active { background: var(--accent); border-color: var(--accent); color: #fff; }
   .wd-btn.ho.active { background: var(--accent2); border-color: var(--accent2); color: #fff; }
-  .wd-btn.both.active { background: #7b5ea7; border-color: #7b5ea7; color: #fff; }
+
   .wd-btn:hover:not(.active) { border-color: var(--ink); color: var(--ink); }
 
   .mode-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 16px; }
@@ -52,7 +52,7 @@
   .pill { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-family: 'DM Mono', monospace; font-weight: 500; }
   .pill-green { background: var(--green-light); color: var(--accent); }
   .pill-orange { background: var(--orange-light); color: #c05a3d; }
-  .pill-purple { background: #ede9f6; color: #7b5ea7; }
+
   .pill-gray { background: var(--border); color: var(--muted); }
 
   .results-card { background: var(--ink); color: #f7f5f0; border-radius: 12px; padding: 28px; margin-bottom: 16px; }
@@ -64,7 +64,7 @@
   .result-value { font-family: 'DM Mono', monospace; font-size: 18px; font-weight: 600; color: #f7f5f0; text-align: right; }
   .result-value.green { color: #95d5b2; }
   .result-value.orange { color: #f4a261; }
-  .result-value.purple { color: #c4b5f7; }
+
   .result-value.big { font-size: 28px; color: #ffffff; }
   .result-divider { border: none; border-top: 1px solid #2a2724; margin: 4px 0; }
 
@@ -191,9 +191,9 @@
     <div class="info-row" style="margin-top:16px">
       <span class="pill pill-green">Büro: <span id="pill-office">0</span> Tage/Woche</span>
       <span class="pill pill-orange">HO: <span id="pill-ho">0</span> Tage/Woche</span>
-      <span class="pill pill-purple">Büro+HO: <span id="pill-both">0</span> Tage/Woche (Zeile 59)</span>
+
     </div>
-    <p style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:10px">Klicken zum Wechseln: Büro → HO → Büro+HO → kein Tag → Büro...</p>
+    <p style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:10px">Klicken zum Wechseln: Büro → HO → kein Tag → Büro ...</p>
   </div>
 
   <!-- Pendelweg -->
@@ -286,7 +286,7 @@
       <span class="result-value" id="r-holidays">—</span>
     </div>
     <div class="result-row">
-      <span class="result-label">Abzugstage (Urlaub + Krank + Dienstreise) → Zeile 28</span>
+      <span class="result-label">Abzugstage (Urlaub + Krank + Dienstreise + HO) → Zeile 28</span>
       <span class="result-value" id="r-absent">—</span>
     </div>
     <div class="result-row">
@@ -299,11 +299,7 @@
       <span class="result-value green" id="r-officeDays">—</span>
     </div>
     <div class="result-row">
-      <span class="result-label">Büro+HO Tage → Zeile 59</span>
-      <span class="result-value purple" id="r-bothDays">—</span>
-    </div>
-    <div class="result-row">
-      <span class="result-label">Reine HO-Tage → Zeile 58</span>
+      <span class="result-label">Homeoffice-Tage → Zeile 58</span>
       <span class="result-value orange" id="r-hoDays">—</span>
     </div>
     <hr class="result-divider">
@@ -369,12 +365,8 @@
     <div class="summary-section">
       <div class="summary-section-title">Tagespauschale Homeoffice (Zeile 58 + 59)</div>
       <div class="summary-line">
-        <span class="summary-key">Zeile 58 — reine HO-Tage (kein Büro)</span>
+        <span class="summary-key">Zeile 58 — HO-Tage</span>
         <span class="summary-val highlight" id="s-z58">—</span>
-      </div>
-      <div class="summary-line">
-        <span class="summary-key">Zeile 59 — Büro UND HO am selben Tag</span>
-        <span class="summary-val highlight" id="s-z59">—</span>
       </div>
       <div class="summary-line">
         <span class="summary-key">HO-Pauschale gesamt (6 € × Tage, max. 1.260 €)</span>
@@ -411,8 +403,8 @@
 var MONTHS = ['Januar','Februar','Maerz','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 // dayMode: 0=kein Tag, 1=Büro, 2=HO, 3=Büro+HO
 var dayModes = {1:1, 2:1, 3:1, 4:2, 5:2};
-var DAY_LABELS = {0:'–', 1:'Büro', 2:'HO', 3:'B+HO'};
-var DAY_CLASSES = {0:'', 1:'office active', 2:'ho active', 3:'both active'};
+var DAY_LABELS = {0:'–', 1:'Büro', 2:'HO'};
+var DAY_CLASSES = {0:'', 1:'office active', 2:'ho active'};
 
 function pad(n) { return n < 10 ? '0'+n : ''+n; }
 function dateStr(y,m,d) { return y+'-'+pad(m+1)+'-'+pad(d); }
@@ -435,7 +427,7 @@ function getHolidays(y) {
 
 function cycleDay(day) {
   var cur = dayModes[day] || 0;
-  var next = (cur + 1) % 4;
+  var next = (cur + 1) % 3;
   dayModes[day] = next;
   var btn = document.getElementById('wd-'+day);
   btn.className = 'wd-btn ' + DAY_CLASSES[next];
@@ -472,31 +464,28 @@ function calculate() {
   // wird nach der Aufteilung berechnet
 
   // Count days per mode per week
-  var officePerWeek = 0, hoPerWeek = 0, bothPerWeek = 0, workingDaysPerWeek = 0;
+  var officePerWeek = 0, hoPerWeek = 0, workingDaysPerWeek = 0;
   for (var day = 1; day <= 5; day++) {
     var mode = dayModes[day] || 0;
     if (mode === 1) { officePerWeek++; workingDaysPerWeek++; }
     else if (mode === 2) { hoPerWeek++; workingDaysPerWeek++; }
-    else if (mode === 3) { bothPerWeek++; workingDaysPerWeek++; }
   }
   var totalPatternDays = workingDaysPerWeek;
 
-  var officeDays = 0, hoDays = 0, bothDays = 0;
+  var officeDays = 0, hoDays = 0;
   if (totalPatternDays > 0) {
     officeDays = Math.round(netDays * officePerWeek / totalPatternDays);
-    bothDays   = Math.round(netDays * bothPerWeek  / totalPatternDays);
-    hoDays     = netDays - officeDays - bothDays;
+    hoDays     = netDays - officeDays;
   }
 
-  // Pendeltage = Büro + Büro+HO (beide Tage wurde ins Büro gefahren)
-  var pendlertage = officeDays + bothDays;
+  var pendlertage = officeDays;
 
   // Entfernungspauschale
   var commutePer = km <= 20 ? km * 0.30 : 20 * 0.30 + (km - 20) * 0.38;
   var commuteTotal = pendlertage * commutePer;
 
   // HO-Pauschale: Zeile 58 (reine HO) + Zeile 59 (Büro+HO), max 210 Tage
-  var hoTageGesamt = Math.min(hoDays + bothDays, 210);
+  var hoTageGesamt = Math.min(hoDays, 210);
   var hoTotal = hoTageGesamt * 6;
 
   var total = commuteTotal + hoTotal;
@@ -525,7 +514,6 @@ function calculate() {
   // Woche pills
   document.getElementById('pill-office').textContent = officePerWeek;
   document.getElementById('pill-ho').textContent = hoPerWeek;
-  document.getElementById('pill-both').textContent = bothPerWeek;
   document.getElementById('pill-z28').textContent = (absent + hoDays) + ' Tage';
 
   // Results
@@ -534,10 +522,9 @@ function calculate() {
   document.getElementById('r-absent').textContent = '− ' + absent + ' Tage';
   document.getElementById('r-net').textContent = netDays + ' Tage';
   document.getElementById('r-officeDays').textContent = officeDays + ' Tage';
-  document.getElementById('r-bothDays').textContent = bothDays + ' Tage';
   document.getElementById('r-hoDays').textContent = hoDays + ' Tage';
   document.getElementById('r-commute').textContent = fmt(commuteTotal);
-  document.getElementById('r-ho').textContent = fmt(hoTotal) + (hoDays+bothDays > 210 ? ' (gedeckelt)' : '');
+  document.getElementById('r-ho').textContent = fmt(hoTotal) + (hoDays > 210 ? ' (gedeckelt)' : '');
   document.getElementById('r-total').textContent = fmt(total);
 
   // Weitere WK display
@@ -550,13 +537,12 @@ function calculate() {
 
   // Summary
   document.getElementById('s-wdperweek').textContent = workingDaysPerWeek + ' Tage';
-  var z28 = absent + hoDays; // Urlaub+Krank+Dienstreise + reine HO-Tage
+  var z28 = absent + hoDays; // Urlaub+Krank+Dienstreise + HO-Tage
   document.getElementById('s-z28').textContent = z28 + ' Tage (' + absent + ' Abzüge + ' + hoDays + ' HO-Tage)';
   document.getElementById('s-officeDays').textContent = pendlertage + ' Tage';
   document.getElementById('s-km').textContent = km + ' km (einfach)';
   document.getElementById('s-commute').textContent = fmt(commuteTotal);
   document.getElementById('s-z58').textContent = hoDays + ' Tage';
-  document.getElementById('s-z59').textContent = bothDays + ' Tage';
   document.getElementById('s-ho').textContent = fmt(hoTotal);
   document.getElementById('s-internet').textContent = fmt(internetDeduct) + ' (20% von ' + fmt(internetYear) + ')';
   document.getElementById('s-equipment').textContent = fmt(equipment);
@@ -577,7 +563,7 @@ function copyToClipboard() {
     '─────────────────────────────────────────',
     'HOMEOFFICE-PAUSCHALE',
     'Zeile 58  reine HO-Tage:                           ' + document.getElementById('s-z58').textContent,
-    'Zeile 59  Büro+HO Tage:                            ' + document.getElementById('s-z59').textContent,
+
     '─────────────────────────────────────────',
     'Entfernungspauschale:                              ' + document.getElementById('s-commute').textContent,
     'Homeoffice-Pauschale:                              ' + document.getElementById('s-ho').textContent,
