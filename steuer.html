@@ -163,7 +163,7 @@
   <!-- Wochenmuster -->
   <div class="card">
     <div class="card-title">Arbeitsmuster pro Wochentag</div>
-    <p style="font-size:14px;color:var(--muted);margin-bottom:16px;font-family:'DM Mono',monospace">Wähle pro Tag: Büro (grün) / Homeoffice (orange) / Büro+HO abends (lila) / kein Arbeitstag</p>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:16px;font-family:'DM Mono',monospace">Klicke auf einen Tag um ihn umzuschalten: Büro (grün) → Homeoffice (orange) → kein Arbeitstag → ...</p>
 
     <div style="display:flex;gap:12px;flex-wrap:wrap">
       <div class="wd-wrap">
@@ -401,7 +401,7 @@
 
 <script>
 var MONTHS = ['Januar','Februar','Maerz','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-// dayMode: 0=kein Tag, 1=Büro, 2=HO, 3=Büro+HO
+// dayMode: 0=kein Tag, 1=Büro, 2=HO
 var dayModes = {1:1, 2:1, 3:1, 4:2, 5:2};
 var DAY_LABELS = {0:'–', 1:'Büro', 2:'HO'};
 var DAY_CLASSES = {0:'', 1:'office active', 2:'ho active'};
@@ -460,7 +460,7 @@ function calculate() {
 
   var absent = vacDays + sickDays + travelDays;
   var netDays = Math.max(0, totalWorkdays - holidaysOnWorkdays - absent);
-  // Zeile 28 = Urlaub + Krank + Dienstreise + reine HO-Tage (NICHT Büro+HO Tage!)
+  // Zeile 28 = Urlaub + Krank + Dienstreise + HO-Tage
   // wird nach der Aufteilung berechnet
 
   // Count days per mode per week
@@ -484,7 +484,7 @@ function calculate() {
   var commutePer = km <= 20 ? km * 0.30 : 20 * 0.30 + (km - 20) * 0.38;
   var commuteTotal = pendlertage * commutePer;
 
-  // HO-Pauschale: Zeile 58 (reine HO) + Zeile 59 (Büro+HO), max 210 Tage
+  // HO-Pauschale: Zeile 58, max 210 Tage
   var hoTageGesamt = Math.min(hoDays, 210);
   var hoTotal = hoTageGesamt * 6;
 
